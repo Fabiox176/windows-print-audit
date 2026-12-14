@@ -2,7 +2,7 @@
 
 ## Qué cuenta como trabajo
 
-El módulo lee XML de PrintService en vez del mensaje traducido del visor. Solo interpreta el evento 307 con la estructura `UserData/DocumentPrinted`. La muestra representa dos orígenes ficticios: una cola de red y una local. El código no intenta adivinar el tipo de conexión por el nombre del puerto.
+El módulo lee XML de PrintService en vez del mensaje traducido del visor. Solo interpreta el evento 307 con la estructura `UserData/DocumentPrinted`. La muestra representa cuatro colas ficticias entre dos equipos, con conexiones de red y USB. El código no intenta adivinar el tipo de conexión por el nombre del puerto.
 
 | Dato | Tratamiento |
 | --- | --- |
@@ -21,6 +21,19 @@ No se usa el ID del trabajo como clave porque puede reutilizarse. Si se repite l
 - Las páginas declaradas por el controlador no certifican la salida física. El dúplex, las copias y los errores del equipo requieren contraste con contadores físicos.
 - Un informe sin registros puede deberse a falta de actividad, al período seleccionado o a la retención del canal. Los errores de acceso no se convierten en conteos de cero.
 - Los alias se asignan por orden de aparición. No sirven para comparar la misma impresora entre ejecuciones. El programa carga el período en memoria; empezá con una hora para colas de mucho volumen.
+
+## Dashboard sin conexión
+
+El generador incrusta el CSS, el JavaScript y una lista JSON con cuatro campos: día UTC, alias de cola, páginas y estado. No se incluyen nombres de documentos, personas o equipos. Los filtros operan en memoria; ni el archivo original ni los informes CSV y JSON de PowerShell se modifican.
+
+La vista diaria muestra un cero cuando no hay trabajos seleccionados para un día. Si existen trabajos y ninguno informó páginas, muestra un guion en la vista de páginas. Si hay conteos parciales, suma solo los conocidos. La clasificación de eventos se calcula antes del filtrado porque los descartados no forman parte del detalle.
+
+Para comprobar la interacción con la demo:
+
+1. Elegí del 17 al 18 de enero de 2026: se esperan 12 trabajos, 130 páginas conocidas y un trabajo sin conteo.
+2. Alterná a «Trabajos»: las barras diarias deben indicar 4 y 8.
+3. Pasá a la segunda página y exportá: el CSV debe contener las 12 filas más la cabecera.
+4. Restablecé y elegí «Sin dato»: deben quedar 5 trabajos y las páginas deben figurar como desconocidas.
 
 ## Prueba manual en Windows
 

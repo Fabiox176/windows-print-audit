@@ -128,4 +128,628 @@
       </DocumentPrinted>
     </UserData>
   </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>8</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T10:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>48</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>13</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>9</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T11:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>49</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>21</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>10</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T12:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>50</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>6</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>11</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T13:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>51</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>8</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>12</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T14:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>52</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>0</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>13</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T15:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>53</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>16</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>14</EventRecordID>
+      <TimeCreated SystemTime="2026-01-16T16:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>54</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>7</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>15</EventRecordID>
+      <TimeCreated SystemTime="2026-01-17T10:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>55</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>5</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>16</EventRecordID>
+      <TimeCreated SystemTime="2026-01-17T11:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>56</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>11</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>17</EventRecordID>
+      <TimeCreated SystemTime="2026-01-17T12:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>57</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>9</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>18</EventRecordID>
+      <TimeCreated SystemTime="2026-01-17T13:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>58</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>15</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>19</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T10:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>59</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>21</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>20</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T11:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>60</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>13</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>21</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T12:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>61</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>0</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>22</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T13:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>62</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>8</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>23</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T14:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>63</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>18</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>24</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T15:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>64</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>3</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>25</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T16:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>65</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>11</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>26</EventRecordID>
+      <TimeCreated SystemTime="2026-01-18T17:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>66</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>16</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>27</EventRecordID>
+      <TimeCreated SystemTime="2026-01-19T10:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>67</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>4</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>28</EventRecordID>
+      <TimeCreated SystemTime="2026-01-19T11:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>68</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>7</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>29</EventRecordID>
+      <TimeCreated SystemTime="2026-01-19T12:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>69</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>9</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>30</EventRecordID>
+      <TimeCreated SystemTime="2026-01-19T13:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>70</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>14</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>31</EventRecordID>
+      <TimeCreated SystemTime="2026-01-19T14:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>71</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>0</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>32</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T10:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>72</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>17</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>33</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T11:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>73</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>6</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>34</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T12:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>74</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>29</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>35</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T13:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>75</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>8</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>36</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T14:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>76</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>21</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>37</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T15:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>77</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>15</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>38</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T16:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>78</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>7</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>39</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T17:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>79</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>10</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>40</EventRecordID>
+      <TimeCreated SystemTime="2026-01-20T18:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>80</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>5</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>81</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T10:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>41</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>9</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>42</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T11:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>82</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>14</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>43</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T12:12:00.0000000Z"/>
+      <Computer>LAB-B</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>83</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Local</Param5><Param6>USB001</Param6>
+        <Param7>1024</Param7><Param8>19</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>44</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T13:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>84</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-C</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>8</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>45</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T14:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>85</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Red</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>0</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PrintService"/>
+      <EventID>307</EventID><EventRecordID>46</EventRecordID>
+      <TimeCreated SystemTime="2026-01-21T15:12:00.0000000Z"/>
+      <Computer>LAB-A</Computer>
+    </System>
+    <UserData>
+      <DocumentPrinted xmlns="http://manifests.microsoft.com/win/2005/08/windows/printing/spooler/core/events">
+        <Param1>86</Param1><Param2>Ejemplo.pdf</Param2>
+        <Param3>DEMO\persona</Param3><Param4>\\CLIENTE-DEMO</Param4>
+        <Param5>Prueba-D</Param5><Param6>IP_DEMO</Param6>
+        <Param7>1024</Param7><Param8>3</Param8>
+      </DocumentPrinted>
+    </UserData>
+  </Event>
 </Events>

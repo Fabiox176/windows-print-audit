@@ -33,14 +33,12 @@ foreach ($field in 'Leidos','Trabajos','PaginasInformadas','SinConteo','Duplicad
     $report = $report.Replace("{{$field}}", [string]$result.$field)
 }
 $label = if ($Local) { "WINDOWS / ÚLTIMAS $Hours H" } else { 'DEMO / DATOS SINTÉTICOS' }
-$rows = foreach ($group in ($result.Detalle | Group-Object Cola | Sort-Object Name)) {
-    $known = @($group.Group | Where-Object Estado -eq 'Informado')
-    $sum = if ($known.Count) { ($known | Measure-Object Paginas -Sum).Sum } else { '—' }
-    $missing = $group.Count - $known.Count
-    "<tr><th>$($group.Name)</th><td>$($group.Count)</td><td>$sum</td><td>$missing</td></tr>"
-}
-if (!$rows) { $rows = '<tr><td colspan="4">Sin eventos válidos para este período.</td></tr>' }
-$report.Replace('{{Mode}}', $label).Replace('{{Rows}}', ($rows -join [Environment]::NewLine)) |
+# El HTML es autónomo. Solo incrustar los cuatro campos públicos de cada trabajo.
+$jobs = @($result.Detalle | Select-Object DiaUTC, Cola, Paginas, Estado)
+$data = ConvertTo-Json -InputObject $jobs -Compress -EscapeHandling EscapeHtml
+$css = Get-Content (Join-Path $PSScriptRoot 'src/dashboard.css') -Raw
+$js = Get-Content (Join-Path $PSScriptRoot 'src/dashboard.js') -Raw
+$report.Replace('{{Mode}}', $label).Replace('{{Style}}', $css).Replace('{{Script}}', $js).Replace('{{Data}}', $data) |
     Set-Content -LiteralPath (Join-Path $dir 'informe.html') -Encoding utf8
 $result | Select-Object -Property * -ExcludeProperty Detalle | Format-List
 Write-Host "Informe: $dir/informe.html"

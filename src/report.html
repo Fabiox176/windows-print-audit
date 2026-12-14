@@ -3,104 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windows Print Audit · Informe de impresión</title>
-<style>
-  * { box-sizing: border-box }
-  :root { color-scheme: light; --ink: #10283e; --text: #42586e; --line: #dce5ed }
-  body { margin: 0; background: #eef3f8; color: var(--ink); font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums }
-  main { max-width: 1024px; margin: auto; padding: 24px }
-  article { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px #1236520c }
-  header, footer, .split { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
-  header { background: linear-gradient(115deg, #0a192e, #0c3146); color: white; padding: 20px 30px }
-  h1, h2, p, dl, dd { margin: 0 }
-  h1 { font-size: 22px; letter-spacing: -.6px }
-  h1 span { color: #66efd1 }
-  h2 { font-size: 18px; letter-spacing: -.35px }
-  .mode { color: #8af5da; font: 600 13px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .06em }
-  section { padding: 22px 30px; border-bottom: 1px solid var(--line) }
-  section:last-child { border: none }
-  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
-  dl div { border-left: 4px solid #197cbd; padding-left: 16px }
-  dl div:nth-child(2) { border-color: #099780 }
-  dl div:last-child { border-color: #df9023 }
-  dt, .split span, footer { color: var(--text); font-size: 14px }
-  dd { font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -1px; overflow-wrap: anywhere }
-  .bar { margin: 16px 0 12px; display: flex; height: 12px; border-radius: 5px; overflow: hidden; background: #edf2f6 }
-  .bar i { background: var(--tone); flex: var(--count) 0 0 }
-  .good { --tone: #088975 }
-  .repeat { --tone: #357ec0 }
-  .invalid { --tone: #e29228 }
-  .other { --tone: #8998ac }
-  .legend { display: flex; gap: 8px 26px; flex-wrap: wrap; font-size: 14px; color: var(--text) }
-  .legend span::before { content: ""; background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px }
-  .legend b { color: var(--ink); margin-left: 3px }
-  table { border-collapse: collapse; width: 100%; margin-top: 14px; font-size: 15px }
-  th, td { padding: 9px 14px; text-align: right; border-bottom: 1px solid var(--line) }
-  th:first-child { text-align: left }
-  thead { color: var(--text); background: #f0f5f9; font-size: 14px }
-  tbody th { font-family: ui-monospace, Consolas, monospace; color: #0f557a }
-  aside { color: var(--text); font-size: 14px; margin-top: 16px }
-  footer { padding: 12px 4px 0; font-size: 13px }
-  @media (max-width: 660px) {
-    main { padding: 10px }
-    header, section { padding: 16px }
-    header { gap: 3px }
-    h1 { font-size: 20px }
-    dl { gap: 10px; grid-template-columns: 1fr }
-    dl div { display: flex; justify-content: space-between; align-items: center; padding-left: 10px }
-    dd { font-size: 24px }
-    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px }
-    th, td { padding: 9px 3px; overflow-wrap: anywhere }
-    table, thead { font-size: 12px }
-    table { table-layout: fixed }
-    footer { gap: 4px }
-  }
-  @media print {
-    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
-    main { padding: 0 }
-    tr, .legend, dl { break-inside: avoid }
-  }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Windows Print Audit · Panel de impresión</title>
+<style>{{Style}}</style>
 </head>
 <body>
-<main>
-  <article>
-    <header>
-      <h1>Windows Print <span>Audit</span></h1>
-      <p class="mode">{{Mode}}</p>
-    </header>
-    <section aria-label="Resumen de impresión">
-      <dl>
-        <div><dt>Trabajos válidos</dt><dd>{{Trabajos}}</dd></div>
-        <div><dt>Páginas informadas</dt><dd>{{PaginasInformadas}}</dd></div>
-        <div><dt>Trabajos sin conteo</dt><dd>{{SinConteo}}</dd></div>
-      </dl>
-    </section>
-    <section>
-      <div class="split"><h2>Clasificación de eventos</h2><span>{{Leidos}} registros leídos</span></div>
-      <div class="bar" aria-hidden="true">
-        <i class="good" style="--count:{{Trabajos}}"></i>
-        <i class="repeat" style="--count:{{Duplicados}}"></i>
-        <i class="invalid" style="--count:{{Invalidos}}"></i>
-        <i class="other" style="--count:{{Otros}}"></i>
+<header><div class="wrap top">
+  <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 14V4h20v10M10 29H4V14h32v15h-6M10 24h20v12H10zM27 19h4M15 30h10"/>
+  </svg>
+  <h1>Windows Print <span>Audit</span></h1><small>{{Mode}}</small>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h2>Actividad de impresión</h2><p>Windows PrintService · Evento 307 · Fechas en UTC</p></div>
+    <div class="buttons">
+      <button id="print">Imprimir / PDF</button>
+      <button id="export" class="primary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v11m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Exportar CSV</button>
+    </div>
+  </div>
+  <noscript>Activá JavaScript para filtrar los trabajos. Los totales originales se muestran debajo.</noscript>
+  <div class="filters panel">
+    <label>Desde<input id="from" type="date"></label>
+    <label>Hasta<input id="to" type="date"></label>
+    <label>Cola<select id="queue"><option value="">Todas las colas</option></select></label>
+    <label>Conteo<select id="status"><option value="">Todos</option><option>Informado</option><option>Sin dato</option></select></label>
+    <button id="reset">Restablecer</button>
+  </div>
+  <div id="message" role="status"></div>
+  <div class="cards" aria-live="polite">
+    <div class="panel"><h3>Trabajos válidos</h3><strong id="jobs">{{Trabajos}}</strong><p id="scope"></p></div>
+    <div class="panel"><h3>Páginas informadas</h3><strong id="pages">{{PaginasInformadas}}</strong><p id="known"></p></div>
+    <div class="panel"><h3>Sin conteo</h3><strong id="missing">{{SinConteo}}</strong><p id="ratio"></p></div>
+    <div class="panel"><h3>Colas activas</h3><strong id="queues">—</strong><p>Alias por ejecución</p></div>
+  </div>
+  <div class="charts">
+    <section class="panel">
+      <div class="line"><h3>Actividad diaria</h3>
+        <div class="switch" role="group" aria-label="Métrica de ambos gráficos">
+          <button id="byPages" aria-pressed="true">Páginas</button><button id="byJobs" aria-pressed="false">Trabajos</button>
+        </div>
       </div>
-      <div class="legend">
-        <span class="good">Válidos <b>{{Trabajos}}</b></span>
-        <span class="repeat">Duplicados <b>{{Duplicados}}</b></span>
-        <span class="invalid">Inválidos <b>{{Invalidos}}</b></span>
-        <span class="other">Otros <b>{{Otros}}</b></span>
-      </div>
+      <div id="daily"></div>
     </section>
-    <section>
-      <div class="split"><h2>Distribución por cola</h2><span>Alias por ejecución</span></div>
-      <table aria-label="Trabajos y páginas por cola">
-        <thead><tr><th>Cola</th><th>Trabajos</th><th>Páginas</th><th>Sin conteo</th></tr></thead>
-        <tbody>{{Rows}}</tbody>
-      </table>
-      <aside>Se suman solo las páginas informadas. Un trabajo sin conteo sigue siendo válido. Las páginas que informa Windows no equivalen necesariamente a hojas físicas.</aside>
-    </section>
-  </article>
-  <footer>Fabio Renee Romero <span>Windows PrintService · Evento 307</span></footer>
+    <section class="panel"><div class="line"><h3>Ranking por cola</h3><small id="metric"></small></div><div id="ranking"></div></section>
+  </div>
+  <p class="hint">Las páginas son las que informa Windows, no las hojas físicas. El guion (—) indica que falta el conteo.</p>
+  <section class="panel detail">
+    <div class="line"><h3>Detalle de trabajos</h3><small id="total"></small></div>
+    <table aria-label="Trabajos filtrados">
+      <thead><tr><th>Fecha UTC</th><th>Cola</th><th>Páginas</th><th>Conteo</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="line pager"><span id="range"></span><div class="buttons"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+  </section>
+  <details class="panel"><summary>Calidad de los datos · {{Leidos}} registros originales</summary>
+    <p>Válidos: {{Trabajos}} · Duplicados: {{Duplicados}} · Inválidos: {{Invalidos}} · Otros: {{Otros}}.</p>
+    <p>Estos totales corresponden a la lectura completa. Los filtros y la exportación se aplican solo a los trabajos válidos.</p>
+  </details>
+  <footer class="line"><span>Fabio Renee Romero</span><span>Windows Print Audit · PowerShell</span></footer>
 </main>
+<script type="application/json" id="dataset">{{Data}}</script>
+<script>{{Script}}</script>
 </body>
 </html>

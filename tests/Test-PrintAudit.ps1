@@ -8,9 +8,9 @@ function Assert-That([bool]$Condition, [string]$Message) {
     Write-Host "OK: $Message"
 }
 $r = & $scriptPath -Demo -PassThru
-Assert-That ($r.Leidos -eq 8 -and $r.Trabajos -eq 5 -and $r.Duplicados -eq 1 -and
+Assert-That ($r.Leidos -eq 47 -and $r.Trabajos -eq 44 -and $r.Duplicados -eq 1 -and
     $r.Invalidos -eq 1 -and $r.Otros -eq 1) 'Clasifica sin perder trabajos con JobID reutilizado'
-Assert-That ($r.PaginasInformadas -eq 17 -and $r.SinConteo -eq 1 -and
+Assert-That ($r.PaginasInformadas -eq 423 -and $r.SinConteo -eq 5 -and
     $null -eq $r.Detalle[2].Paginas) 'Distingue cero de páginas conocidas'
 $sample = [xml](Get-Content (Join-Path $root 'samples/events.xml') -Raw)
 $one = $sample.Events.Event[0].OuterXml
@@ -28,7 +28,13 @@ $folder = Join-Path $root 'output/demo'
 $csv = @(Import-Csv (Join-Path $folder 'trabajos.csv'))
 $json = Get-Content (Join-Path $folder 'resumen.json') -Raw | ConvertFrom-Json
 $html = Get-Content (Join-Path $folder 'informe.html') -Raw
-Assert-That ($csv.Count -eq 5 -and $json.Trabajos -eq 5 -and $html -notmatch '\{\{' -and
-    $html.Contains('<th>COLA-01</th><td>3</td><td>10</td>')) 'CSV, JSON y HTML coinciden'
+$payload = [regex]::Match($html, '<script type="application/json" id="dataset">(.+?)</script>').Groups[1].Value
+$jobs = @($payload | ConvertFrom-Json)
+Assert-That ($csv.Count -eq 44 -and $json.Trabajos -eq 44 -and $html -notmatch '\{\{' -and
+    $jobs.Count -eq 44 -and ($jobs | Measure-Object Paginas -Sum).Sum -eq $json.PaginasInformadas -and
+    @($jobs | Where-Object { $null -eq $_.Paginas }).Count -eq $json.SinConteo) 'CSV, JSON y HTML coinciden'
+Assert-That (@($jobs | Group-Object DiaUTC).Count -eq 7 -and
+    @($jobs | Group-Object Cola).Count -eq 4 -and
+    @($jobs | Where-Object { $_.Cola -eq 'COLA-01' -and $_.DiaUTC -eq '2026-01-15' }).Count -eq 3) 'La demo incluye siete días y cuatro colas'
 $all = (Get-ChildItem $folder -File | Get-Content -Raw) -join ''
-Assert-That ($all -notmatch 'Ejemplo.pdf|persona|CLIENTE-DEMO|LAB-A|LAB-B|USB001|IP_DEMO|>Red<') 'No filtra identificadores de la muestra'
+Assert-That ($all -notmatch 'Ejemplo.pdf|persona|CLIENTE-DEMO|LAB-A|LAB-B|USB001|IP_DEMO|>Red<|Prueba-C|Prueba-D') 'No filtra identificadores de la muestra'

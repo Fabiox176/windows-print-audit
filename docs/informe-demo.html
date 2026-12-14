@@ -3,106 +3,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windows Print Audit · Informe de impresión</title>
-<style>
-  * { box-sizing: border-box }
-  :root { color-scheme: light; --ink: #10283e; --text: #42586e; --line: #dce5ed }
-  body { margin: 0; background: #eef3f8; color: var(--ink); font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums }
-  main { max-width: 1024px; margin: auto; padding: 24px }
-  article { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px #1236520c }
-  header, footer, .split { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
-  header { background: linear-gradient(115deg, #0a192e, #0c3146); color: white; padding: 20px 30px }
-  h1, h2, p, dl, dd { margin: 0 }
-  h1 { font-size: 22px; letter-spacing: -.6px }
-  h1 span { color: #66efd1 }
-  h2 { font-size: 18px; letter-spacing: -.35px }
-  .mode { color: #8af5da; font: 600 13px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .06em }
-  section { padding: 22px 30px; border-bottom: 1px solid var(--line) }
-  section:last-child { border: none }
-  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
-  dl div { border-left: 4px solid #197cbd; padding-left: 16px }
-  dl div:nth-child(2) { border-color: #099780 }
-  dl div:last-child { border-color: #df9023 }
-  dt, .split span, footer { color: var(--text); font-size: 14px }
-  dd { font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -1px; overflow-wrap: anywhere }
-  .bar { margin: 16px 0 12px; display: flex; height: 12px; border-radius: 5px; overflow: hidden; background: #edf2f6 }
-  .bar i { background: var(--tone); flex: var(--count) 0 0 }
-  .good { --tone: #088975 }
-  .repeat { --tone: #357ec0 }
-  .invalid { --tone: #e29228 }
-  .other { --tone: #8998ac }
-  .legend { display: flex; gap: 8px 26px; flex-wrap: wrap; font-size: 14px; color: var(--text) }
-  .legend span::before { content: ""; background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px }
-  .legend b { color: var(--ink); margin-left: 3px }
-  table { border-collapse: collapse; width: 100%; margin-top: 14px; font-size: 15px }
-  th, td { padding: 9px 14px; text-align: right; border-bottom: 1px solid var(--line) }
-  th:first-child { text-align: left }
-  thead { color: var(--text); background: #f0f5f9; font-size: 14px }
-  tbody th { font-family: ui-monospace, Consolas, monospace; color: #0f557a }
-  aside { color: var(--text); font-size: 14px; margin-top: 16px }
-  footer { padding: 12px 4px 0; font-size: 13px }
-  @media (max-width: 660px) {
-    main { padding: 10px }
-    header, section { padding: 16px }
-    header { gap: 3px }
-    h1 { font-size: 20px }
-    dl { gap: 10px; grid-template-columns: 1fr }
-    dl div { display: flex; justify-content: space-between; align-items: center; padding-left: 10px }
-    dd { font-size: 24px }
-    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px }
-    th, td { padding: 9px 3px; overflow-wrap: anywhere }
-    table, thead { font-size: 12px }
-    table { table-layout: fixed }
-    footer { gap: 4px }
-  }
-  @media print {
-    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
-    main { padding: 0 }
-    tr, .legend, dl { break-inside: avoid }
-  }
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Windows Print Audit · Panel de impresión</title>
+<style>:root { --ink:#10283e; --muted:#52677b; --line:#d9e3ec; --blue:#136aac; --teal:#087e72; --bg:#f1f5f9 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,h3,p { margin:0 }
+.wrap { width:min(1160px,94%); margin:auto }
+header { background:linear-gradient(110deg,#091b31,#0c3549); color:white }
+.top,.line,.buttons,button,.switch { display:flex; align-items:center; gap:10px }
+.top { padding:18px 0 }
+.top svg,h1 span { color:#67efd2 }
+h1 { font-size:23px; letter-spacing:-.7px }
+.top small { margin-left:auto; font:600 13px monospace; letter-spacing:.07em; color:#8af5da }
+.line { justify-content:space-between; flex-wrap:wrap }
+.intro { padding:24px 0 20px }
+h2 { font-size:29px; letter-spacing:-1px }
+h3 { font-size:17px; letter-spacing:-.3px }
+p,small,footer,.pager { color:var(--muted); font-size:13px }
+.panel { background:white; border:1px solid var(--line); border-radius:14px; padding:20px; min-width:0 }
+.filters,.cards,.charts { display:grid; gap:16px; margin-bottom:16px }
+.filters { grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:end; padding:16px 20px }
+label { color:var(--muted); font-size:13px; font-weight:600; min-width:0 }
+button,input,select { font:inherit; font-size:14px; background:white; color:var(--ink); border:1px solid #cbd8e3; border-radius:8px; height:39px; padding:0 12px }
+input,select { display:block; width:100%; min-width:0; margin-top:5px; font-weight:400 }
+button { cursor:pointer; font-weight:600; justify-content:center }
+button:hover:not(:disabled) { background:#e5f2fa }
+button:disabled { cursor:default; opacity:.48 }
+:focus-visible { outline:3px solid #2086d4; outline-offset:2px }
+.primary,.primary:hover:not(:disabled) { background:var(--teal); color:white; border-color:var(--teal) }
+.primary:hover:not(:disabled) { background:#08665f }
+#reset { color:var(--blue) }
+#message:not(:empty) { background:#fff4d8; padding:12px; margin-bottom:16px; color:#784311; border-radius:10px }
+.cards { grid-template-columns:repeat(4,1fr) }
+.cards h3 { font-size:14px; color:var(--muted); letter-spacing:0; font-weight:600 }
+.cards h3::before { content:""; display:inline-block; border-radius:2px; width:4px; height:14px; margin-right:8px; vertical-align:-2px; background:var(--blue) }
+.cards div:nth-child(2) h3::before { background:var(--teal) }
+.cards div:nth-child(3) h3::before { background:#e6972a }
+.cards div:last-child h3::before { background:#7771c5 }
+strong { display:block; margin:4px 0; font-size:34px; line-height:1.2; letter-spacing:-1px; overflow-wrap:anywhere }
+.charts { grid-template-columns:1.45fr 1fr; margin-bottom:8px }
+.charts .line { min-height:34px }
+.switch { padding:3px; background:var(--bg); border-radius:9px; gap:1px }
+.switch button { font-size:12px; padding:0 10px; height:28px; background:none; border:none; color:var(--muted) }
+.switch [aria-pressed=true] { background:white; color:var(--teal); box-shadow:0 1px 3px #12294626; border-radius:6px }
+#daily,#ranking { height:192px; margin-top:16px; overflow:auto; font-size:13px }
+#daily { display:flex; gap:4px; background:repeating-linear-gradient(to top,transparent 0 38px,#eff3f7 38px 39px); background-position:0 -30px }
+.day { min-width:55px; flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px }
+.day i { display:block; width:min(58%,48px); border-radius:6px 6px 0 0; background:linear-gradient(#21af9f,#088275) }
+.day span { color:var(--muted); font-size:12px; height:24px }
+.rank { display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:12px; height:46px; padding:0 4px }
+.rank span { font:600 13px monospace; color:#19577b }
+.rank div { background:var(--bg); height:12px; border-radius:5px }
+.rank i { display:block; background:#247bc0; border-radius:5px; height:100% }
+.hint { margin:12px 2px 18px }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:16px 0 }
+td,th { text-align:left; border-bottom:1px solid var(--line); padding:9px 12px }
+th { color:var(--muted); font-size:13px; background:var(--bg) }
+td:nth-child(3),th:nth-child(3) { text-align:right; padding-right:8% }
+td:last-child span { color:#046155; background:#e1f7f0; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:600 }
+td:last-child .unknown { color:#854c0a; background:#fff1d3 }
+.pager button { font-size:13px; height:34px }
+details { margin:16px 0 0; font-size:14px }
+summary { cursor:pointer; font-weight:600 }
+details p { margin-top:8px }
+footer { padding:18px 0 28px }
+@media(max-width:940px){
+  .filters { grid-template-columns:repeat(2,1fr) }
+  .filters button { grid-column:1/-1 }
+  .cards { grid-template-columns:repeat(2,1fr) }
+  .charts { grid-template-columns:1fr }
+  .panel { padding:15px }
+}
+@media(max-width:580px){
+  .top { flex-wrap:wrap; gap:6px }
+  .top small { width:100%; font-size:11px }
+  .intro { padding:16px 0 }
+  h2 { font-size:23px }
+  .filters,.charts,.cards { gap:9px; margin-bottom:10px }
+  .panel { padding:12px }
+  .buttons { gap:6px }
+  button,input,select { font-size:13px; padding:0 6px }
+  .cards h3,.cards p { font-size:12px }
+  .cards h3::before { display:none }
+  strong { font-size:28px }
+  .detail { padding:12px 6px }
+  td,th,td:nth-child(3),th:nth-child(3) { padding:9px 2px; font-size:11px }
+  td:last-child span { font-size:11px; padding:3px }
+  #daily { gap:2px }
+  .day { min-width:31px; font-size:12px }
+  .day span { font-size:10px }
+  .rank { gap:6px }
+  .pager { font-size:11px }
+}
+@media print {
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact; background:white }
+  .wrap { width:100% }
+  .buttons,.switch,#reset,.pager,details { display:none }
+  .panel { padding:10px }
+  .charts,.cards,.filters { grid-template-columns:repeat(2,1fr) }
+  #daily,#ranking { overflow:visible; height:auto; min-height:180px }
+  .day { min-width:0 }
+  .day span { font-size:10px }
+  section:not(.detail),tr,.cards { break-inside:avoid }
+}
 </style>
 </head>
 <body>
-<main>
-  <article>
-    <header>
-      <h1>Windows Print <span>Audit</span></h1>
-      <p class="mode">DEMO / DATOS SINTÉTICOS</p>
-    </header>
-    <section aria-label="Resumen de impresión">
-      <dl>
-        <div><dt>Trabajos válidos</dt><dd>5</dd></div>
-        <div><dt>Páginas informadas</dt><dd>17</dd></div>
-        <div><dt>Trabajos sin conteo</dt><dd>1</dd></div>
-      </dl>
-    </section>
-    <section>
-      <div class="split"><h2>Clasificación de eventos</h2><span>8 registros leídos</span></div>
-      <div class="bar" aria-hidden="true">
-        <i class="good" style="--count:5"></i>
-        <i class="repeat" style="--count:1"></i>
-        <i class="invalid" style="--count:1"></i>
-        <i class="other" style="--count:1"></i>
+<header><div class="wrap top">
+  <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 14V4h20v10M10 29H4V14h32v15h-6M10 24h20v12H10zM27 19h4M15 30h10"/>
+  </svg>
+  <h1>Windows Print <span>Audit</span></h1><small>DEMO / DATOS SINTÉTICOS</small>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h2>Actividad de impresión</h2><p>Windows PrintService · Evento 307 · Fechas en UTC</p></div>
+    <div class="buttons">
+      <button id="print">Imprimir / PDF</button>
+      <button id="export" class="primary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v11m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Exportar CSV</button>
+    </div>
+  </div>
+  <noscript>Activá JavaScript para filtrar los trabajos. Los totales originales se muestran debajo.</noscript>
+  <div class="filters panel">
+    <label>Desde<input id="from" type="date"></label>
+    <label>Hasta<input id="to" type="date"></label>
+    <label>Cola<select id="queue"><option value="">Todas las colas</option></select></label>
+    <label>Conteo<select id="status"><option value="">Todos</option><option>Informado</option><option>Sin dato</option></select></label>
+    <button id="reset">Restablecer</button>
+  </div>
+  <div id="message" role="status"></div>
+  <div class="cards" aria-live="polite">
+    <div class="panel"><h3>Trabajos válidos</h3><strong id="jobs">44</strong><p id="scope"></p></div>
+    <div class="panel"><h3>Páginas informadas</h3><strong id="pages">423</strong><p id="known"></p></div>
+    <div class="panel"><h3>Sin conteo</h3><strong id="missing">5</strong><p id="ratio"></p></div>
+    <div class="panel"><h3>Colas activas</h3><strong id="queues">—</strong><p>Alias por ejecución</p></div>
+  </div>
+  <div class="charts">
+    <section class="panel">
+      <div class="line"><h3>Actividad diaria</h3>
+        <div class="switch" role="group" aria-label="Métrica de ambos gráficos">
+          <button id="byPages" aria-pressed="true">Páginas</button><button id="byJobs" aria-pressed="false">Trabajos</button>
+        </div>
       </div>
-      <div class="legend">
-        <span class="good">Válidos <b>5</b></span>
-        <span class="repeat">Duplicados <b>1</b></span>
-        <span class="invalid">Inválidos <b>1</b></span>
-        <span class="other">Otros <b>1</b></span>
-      </div>
+      <div id="daily"></div>
     </section>
-    <section>
-      <div class="split"><h2>Distribución por cola</h2><span>Alias por ejecución</span></div>
-      <table aria-label="Trabajos y páginas por cola">
-        <thead><tr><th>Cola</th><th>Trabajos</th><th>Páginas</th><th>Sin conteo</th></tr></thead>
-        <tbody><tr><th>COLA-01</th><td>3</td><td>10</td><td>0</td></tr>
-<tr><th>COLA-02</th><td>2</td><td>7</td><td>1</td></tr></tbody>
-      </table>
-      <aside>Se suman solo las páginas informadas. Un trabajo sin conteo sigue siendo válido. Las páginas que informa Windows no equivalen necesariamente a hojas físicas.</aside>
-    </section>
-  </article>
-  <footer>Fabio Renee Romero <span>Windows PrintService · Evento 307</span></footer>
+    <section class="panel"><div class="line"><h3>Ranking por cola</h3><small id="metric"></small></div><div id="ranking"></div></section>
+  </div>
+  <p class="hint">Las páginas son las que informa Windows, no las hojas físicas. El guion (—) indica que falta el conteo.</p>
+  <section class="panel detail">
+    <div class="line"><h3>Detalle de trabajos</h3><small id="total"></small></div>
+    <table aria-label="Trabajos filtrados">
+      <thead><tr><th>Fecha UTC</th><th>Cola</th><th>Páginas</th><th>Conteo</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="line pager"><span id="range"></span><div class="buttons"><button id="prev">Anterior</button><button id="next">Siguiente</button></div></div>
+  </section>
+  <details class="panel"><summary>Calidad de los datos · 47 registros originales</summary>
+    <p>Válidos: 44 · Duplicados: 1 · Inválidos: 1 · Otros: 1.</p>
+    <p>Estos totales corresponden a la lectura completa. Los filtros y la exportación se aplican solo a los trabajos válidos.</p>
+  </details>
+  <footer class="line"><span>Fabio Renee Romero</span><span>Windows Print Audit · PowerShell</span></footer>
 </main>
+<script type="application/json" id="dataset">[{"DiaUTC":"2026-01-15","Cola":"COLA-01","Paginas":5,"Estado":"Informado"},{"DiaUTC":"2026-01-15","Cola":"COLA-01","Paginas":3,"Estado":"Informado"},{"DiaUTC":"2026-01-15","Cola":"COLA-02","Paginas":null,"Estado":"Sin dato"},{"DiaUTC":"2026-01-15","Cola":"COLA-02","Paginas":7,"Estado":"Informado"},{"DiaUTC":"2026-01-15","Cola":"COLA-01","Paginas":2,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-01","Paginas":13,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-03","Paginas":21,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-04","Paginas":6,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-01","Paginas":8,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-02","Paginas":null,"Estado":"Sin dato"},{"DiaUTC":"2026-01-16","Cola":"COLA-01","Paginas":16,"Estado":"Informado"},{"DiaUTC":"2026-01-16","Cola":"COLA-02","Paginas":7,"Estado":"Informado"},{"DiaUTC":"2026-01-17","Cola":"COLA-02","Paginas":5,"Estado":"Informado"},{"DiaUTC":"2026-01-17","Cola":"COLA-04","Paginas":11,"Estado":"Informado"},{"DiaUTC":"2026-01-17","Cola":"COLA-03","Paginas":9,"Estado":"Informado"},{"DiaUTC":"2026-01-17","Cola":"COLA-01","Paginas":15,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-01","Paginas":21,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-02","Paginas":13,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-03","Paginas":null,"Estado":"Sin dato"},{"DiaUTC":"2026-01-18","Cola":"COLA-04","Paginas":8,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-01","Paginas":18,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-03","Paginas":3,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-01","Paginas":11,"Estado":"Informado"},{"DiaUTC":"2026-01-18","Cola":"COLA-02","Paginas":16,"Estado":"Informado"},{"DiaUTC":"2026-01-19","Cola":"COLA-04","Paginas":4,"Estado":"Informado"},{"DiaUTC":"2026-01-19","Cola":"COLA-01","Paginas":7,"Estado":"Informado"},{"DiaUTC":"2026-01-19","Cola":"COLA-02","Paginas":9,"Estado":"Informado"},{"DiaUTC":"2026-01-19","Cola":"COLA-03","Paginas":14,"Estado":"Informado"},{"DiaUTC":"2026-01-19","Cola":"COLA-04","Paginas":null,"Estado":"Sin dato"},{"DiaUTC":"2026-01-20","Cola":"COLA-01","Paginas":17,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-02","Paginas":6,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-03","Paginas":29,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-02","Paginas":8,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-01","Paginas":21,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-04","Paginas":15,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-03","Paginas":7,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-01","Paginas":10,"Estado":"Informado"},{"DiaUTC":"2026-01-20","Cola":"COLA-02","Paginas":5,"Estado":"Informado"},{"DiaUTC":"2026-01-21","Cola":"COLA-03","Paginas":9,"Estado":"Informado"},{"DiaUTC":"2026-01-21","Cola":"COLA-01","Paginas":14,"Estado":"Informado"},{"DiaUTC":"2026-01-21","Cola":"COLA-02","Paginas":19,"Estado":"Informado"},{"DiaUTC":"2026-01-21","Cola":"COLA-03","Paginas":8,"Estado":"Informado"},{"DiaUTC":"2026-01-21","Cola":"COLA-01","Paginas":null,"Estado":"Sin dato"},{"DiaUTC":"2026-01-21","Cola":"COLA-04","Paginas":3,"Estado":"Informado"}]</script>
+<script>'use strict';
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('dataset').textContent);
+const format = value => value === null ? '—' : value.toLocaleString('es-AR');
+const text = (id, value) => { el(id).textContent = value; };
+function add(parent, tag, content = '') {
+  const item = document.createElement(tag);
+  item.textContent = content;
+  parent.append(item);
+  return item;
+}
+
+const size = 8;
+let page = 0;
+let selection = [];
+let metric = 'pages';
+const dates = [...new Set(data.map(job => job.DiaUTC))].sort();
+const queues = [...new Set(data.map(job => job.Cola))].sort();
+for (const queue of queues) el('queue').add(new Option(queue, queue));
+for (const id of ['from', 'to']) {
+  el(id).min = dates[0] || '';
+  el(id).max = dates.at(-1) || '';
+  el(id).disabled = !dates.length;
+}
+
+function groupBy(key) {
+  const groups = new Map();
+  for (const row of selection) {
+    const name = row[key];
+    if (!groups.has(name)) groups.set(name, { name, jobs: 0, pages: null });
+    const group = groups.get(name);
+    group.jobs++;
+    if (row.Paginas !== null) group.pages = (group.pages ?? 0) + row.Paginas;
+  }
+  return groups;
+}
+
+function drawCharts() {
+  const days = groupBy('DiaUTC');
+  const ranking = [...groupBy('Cola').values()];
+  const pages = metric === 'pages';
+  const label = pages ? 'Páginas' : 'Trabajos';
+  el('byPages').setAttribute('aria-pressed', String(pages));
+  el('byJobs').setAttribute('aria-pressed', String(!pages));
+  text('metric', label);
+  const daily = el('daily');
+  const list = el('ranking');
+  daily.replaceChildren();
+  list.replaceChildren();
+  if (!selection.length) {
+    text('daily', 'Sin trabajos para mostrar.');
+    text('ranking', 'Sin colas para mostrar.');
+    return;
+  }
+  const maxDay = Math.max(1, ...[...days.values()].map(d => d[metric]));
+  const start = el('from').value > dates[0] ? el('from').value : dates[0];
+  const end = el('to').value && el('to').value < dates.at(-1) ? el('to').value : dates.at(-1);
+  for (let day = Date.parse(start); day <= Date.parse(end); day += 86400000) {
+    const iso = new Date(day).toISOString().slice(0, 10);
+    const group = days.get(iso);
+    const value = group ? group[metric] : 0;
+    const col = add(daily, 'div');
+    col.className = 'day';
+    col.title = iso + ' · ' + label + ': ' + format(value) + ' · Trabajos: ' + (group?.jobs || 0);
+    col.setAttribute('aria-label', col.title);
+    add(col, 'b', format(value));
+    add(col, 'i').style.height = (value / maxDay * 125) + 'px';
+    add(col, 'span', iso.slice(5).split('-').reverse().join('/'));
+  }
+  ranking.sort((a, b) => (b[metric] ?? 0) - (a[metric] ?? 0) || a.name.localeCompare(b.name));
+  const maxQueue = ranking[0][metric] || 1;
+  for (const group of ranking) {
+    const row = add(list, 'div');
+    row.className = 'rank';
+    add(row, 'span', group.name);
+    add(add(row, 'div'), 'i').style.width = (100 * group[metric] / maxQueue) + '%';
+    add(row, 'b', format(group[metric]));
+  }
+}
+
+function drawTable(printAll = false) {
+  const rows = el('rows');
+  const start = printAll ? 0 : page * size;
+  const end = printAll ? selection.length : Math.min(start + size, selection.length);
+  rows.replaceChildren();
+  for (const job of selection.slice(start, end)) {
+    const row = add(rows, 'tr');
+    add(row, 'td', job.DiaUTC.split('-').reverse().join('/'));
+    add(row, 'td', job.Cola);
+    add(row, 'td', format(job.Paginas));
+    const status = add(add(row, 'td'), 'span', job.Estado);
+    if (job.Paginas === null) status.className = 'unknown';
+  }
+  const count = selection.length;
+  text('total', count === 1 ? '1 trabajo' : format(count) + ' trabajos');
+  text('range', count ? (start + 1) + '–' + end + ' de ' + format(count) : 'Sin resultados');
+  el('prev').disabled = start === 0;
+  el('next').disabled = end >= count;
+}
+
+function refresh() {
+  const start = el('from').value;
+  const end = el('to').value;
+  const queue = el('queue').value;
+  const status = el('status').value;
+  const invalid = start && end && start > end;
+  selection = invalid ? [] : data.filter(job =>
+    (!start || job.DiaUTC >= start) && (!end || job.DiaUTC <= end) &&
+    (!queue || job.Cola === queue) && (!status || job.Estado === status)
+  );
+  page = 0;
+  const count = selection.length;
+  const known = selection.filter(job => job.Paginas !== null);
+  const total = known.reduce((sum, job) => sum + job.Paginas, 0);
+  text('jobs', format(count));
+  text('pages', known.length ? format(total) : '—');
+  text('scope', 'De ' + format(data.length) + ' en el informe');
+  text('known', known.length === 1 ? '1 trabajo con dato' : format(known.length) + ' trabajos con dato');
+  text('missing', format(count - known.length));
+  text('ratio', count ? ((count - known.length) / count).toLocaleString('es-AR',
+    {style: 'percent', maximumFractionDigits: 1}) + ' de la selección' : 'Sin trabajos');
+  text('queues', format(new Set(selection.map(job => job.Cola)).size));
+  text('message', invalid ? 'La fecha inicial no puede ser posterior a la final.' :
+    !data.length ? 'No hay trabajos válidos en este informe.' :
+    !count ? 'No hay trabajos para los filtros elegidos. Probá otra combinación.' : '');
+  el('export').disabled = el('print').disabled = !count;
+  drawCharts();
+  drawTable();
+}
+
+function reset() {
+  el('from').value = dates[0] || '';
+  el('to').value = dates.at(-1) || '';
+  el('queue').value = el('status').value = '';
+  metric = 'pages';
+  refresh();
+}
+for (const id of ['from', 'to', 'queue', 'status']) el(id).addEventListener('change', refresh);
+el('byPages').onclick = () => { metric = 'pages'; drawCharts(); };
+el('byJobs').onclick = () => { metric = 'jobs'; drawCharts(); };
+el('prev').onclick = () => { page--; drawTable(); };
+el('next').onclick = () => { page++; drawTable(); };
+el('reset').onclick = reset;
+el('print').onclick = () => window.print();
+window.addEventListener('beforeprint', () => drawTable(true));
+window.addEventListener('afterprint', () => drawTable());
+
+el('export').onclick = () => {
+  // Solo campos normalizados: día ISO, alias de cola, entero o vacío y estado.
+  const lines = ['DiaUTC,Cola,Paginas,Estado'];
+  for (const job of selection) lines.push([job.DiaUTC, job.Cola, job.Paginas, job.Estado].join(','));
+  const blob = new Blob(['\uFEFF', lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'print-audit-' + (el('queue').value || 'todas') + '.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+};
+reset();
+</script>
 </body>
 </html>
 
