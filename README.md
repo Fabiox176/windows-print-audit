@@ -92,9 +92,9 @@ flowchart TD
 pwsh -NoProfile -File ./tests/Test-PrintAudit.ps1
 ```
 
-[GitHub Actions](.github/workflows/test.yml) ejecuta [nueve comprobaciones](tests/Test-PrintAudit.ps1) en Windows y Ubuntu con datos sintéticos. Entre ellas: registros duplicados, XML inválido, conteos ausentes, resultados vacíos y consistencia de los tres formatos.
+[GitHub Actions](.github/workflows/test.yml) ejecuta [diez comprobaciones](tests/Test-PrintAudit.ps1) en Windows y Ubuntu con datos sintéticos. Entre ellas: registros duplicados, XML inválido, conteos ausentes, resultados vacíos, cabecera del CSV y consistencia de los tres formatos.
 
-La lectura del registro nativo se comprueba por separado con [una impresión de prueba en Windows](docs/diseno.md#prueba-manual-en-windows).
+**Prueba local en Windows:** con PowerShell 7.7.1 se procesó un evento 307 real. La consola y el dashboard mostraron un trabajo válido y dos páginas informadas. [Cómo reproducir la prueba y qué se verificó](docs/diseno.md#prueba-manual-en-windows).
 
 ---
 

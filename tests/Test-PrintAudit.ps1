@@ -23,8 +23,10 @@ $bad = ConvertTo-PrintAudit -Events @('<Event>', '<!DOCTYPE x><Event/>')
 Assert-That ($bad.Invalidos -eq 2) 'Descarta XML truncado y DTD'
 $empty = ConvertTo-PrintAudit -Events @()
 Assert-That ($empty.Trabajos -eq 0 -and $empty.Detalle.Count -eq 0) 'Admite períodos sin eventos'
-& $scriptPath -Demo | Out-Null
+& $scriptPath -Demo -WarningAction Stop | Out-Null
 $folder = Join-Path $root 'output/demo'
+$header = Get-Content (Join-Path $folder 'trabajos.csv') -TotalCount 1
+Assert-That ($header -ceq '"DiaUTC","Cola","Paginas","Estado"') 'El CSV comienza con las cuatro columnas públicas, sin metadatos de tipo'
 $csv = @(Import-Csv (Join-Path $folder 'trabajos.csv'))
 $json = Get-Content (Join-Path $folder 'resumen.json') -Raw | ConvertFrom-Json
 $html = Get-Content (Join-Path $folder 'informe.html') -Raw

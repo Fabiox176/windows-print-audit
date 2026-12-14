@@ -22,7 +22,7 @@ $dir = Join-Path $PSScriptRoot "output/$mode"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $csv = Join-Path $dir 'trabajos.csv'
 if ($result.Trabajos) {
-    $result.Detalle | Export-Csv -LiteralPath $csv -Encoding utf8BOM -NoTypeInformation
+    $result.Detalle | Export-Csv -LiteralPath $csv -Encoding utf8BOM
 } else {
     '"DiaUTC","Cola","Paginas","Estado"' | Set-Content -LiteralPath $csv -Encoding utf8BOM
 }

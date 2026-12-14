@@ -46,3 +46,9 @@ Esta comprobación es independiente de la suite sintética y requiere PowerShell
 5. Revisá localmente que el CSV incluya solo día UTC, alias, páginas y estado. Mantené los archivos de prueba fuera del repositorio.
 
 Esta edición no incluye correlación con sesiones, capturas en vivo de la cola, reenvío centralizado ni estado persistente. Es un análisis por período, no un servicio permanente.
+
+### Resultado observado el 14 de diciembre de 2026
+
+En Windows con PowerShell 7.7.1, la consulta directa del canal mostró un evento 307. Al ejecutar `-Local -Hours 1`, la consola informó un registro leído, un trabajo válido, dos páginas y cero duplicados, inválidos o trabajos sin conteo. El panel coincidió con esos totales de trabajos y páginas y mostró una cola con alias.
+
+La prueba confirma la lectura local del evento y su representación en el panel. No mide el consumo de papel ni valida colas USB, servidores compartidos o varios equipos. No se adjuntan registros ni capturas del entorno.

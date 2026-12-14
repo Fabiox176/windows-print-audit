@@ -55,7 +55,7 @@ Get-Item -LiteralPath .\Invoke-PrintAudit.ps1, .\src\PrintAudit.psm1 -Stream Zon
 
 ### Comprobar la copia descargada
 
-Estas huellas SHA-256 corresponden al [script y módulo revisados en la versión 692b778](https://github.com/Fabiox176/windows-print-audit/tree/692b77813b4a193af20d4f85d98e3d794e3a0576). Compará con esta página en GitHub. Si los archivos cambiaron de versión o de finales de línea, las huellas pueden variar. Una coincidencia confirma el contenido de esos dos archivos, no sustituye una firma digital.
+Estas huellas SHA-256 corresponden al script y módulo de esta revisión del repositorio. Compará con esta página en GitHub. Si los archivos cambiaron de versión o de finales de línea, las huellas pueden variar. Una coincidencia confirma el contenido de esos dos archivos, no sustituye una firma digital.
 
 Solo para **RemoteSigned** y una descarga que revisaste y en la que confiás, pegá el bloque completo en PowerShell. Primero valida los dos archivos. Si alguno difiere se detiene y no desbloquea ninguno. Si coinciden, pide confirmación únicamente para los que tienen marca de descarga.
 
@@ -63,7 +63,7 @@ Solo para **RemoteSigned** y una descarga que revisaste y en la que confiás, pe
 & {
     $ErrorActionPreference = 'Stop'
     $expected = @{
-        '.\Invoke-PrintAudit.ps1' = 'C048AF89B3D1C65377ADA42C855D495A613FA3F125CF0BB20C1D1035C2CDF439'
+        '.\Invoke-PrintAudit.ps1' = '8B143059B445240A9B6EBF81DD11136039089B00CB5CDA469F179A2D7A945BAB'
         '.\src\PrintAudit.psm1' = 'F43D4943BB9D2BB93226A188C203EF1EA9253BC1AA7471A0217CFBAE05171034'
     }
     foreach ($path in $expected.Keys) {
