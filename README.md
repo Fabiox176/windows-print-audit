@@ -1,7 +1,8 @@
 <h1 align="center"><img src="docs/assets/cover.svg" alt="Windows Print Audit — Auditoría de impresión con PowerShell 7.2+" width="100%"></h1>
 
 <p align="center">
-  <a href="#probar-la-demo"><strong>Probar la demo</strong></a> ·
+  <a href="https://fabiox176.github.io/windows-print-audit/informe-demo.html"><strong>Abrir demo interactiva</strong></a> ·
+  <a href="#probar-la-demo">Cómo probarla</a> ·
   <a href="docs/windows.md">Ayuda para Windows</a> ·
   <a href="#consultar-windows">Consultar Windows</a> ·
   <a href="docs/diseno.md">Diseño técnico</a> ·
@@ -10,11 +11,11 @@
 
 **¿Cuántos trabajos registró Windows y de cuántos conocemos el número de páginas?** Esta herramienta procesa el evento 307 de Windows PrintService, descarta registros repetidos y separa los trabajos cuyo controlador no informa un conteo válido.
 
-[![Dashboard interactivo: volumen diario, ranking de colas y trabajos sin conteo.](docs/assets/informe-demo.png)](docs/assets/informe-demo.png)
+[![Dashboard interactivo: volumen diario, ranking de colas y trabajos sin conteo.](docs/assets/informe-demo.png)](https://fabiox176.github.io/windows-print-audit/informe-demo.html)
 
 ## Probar la demo
 
-**[Descargá el dashboard HTML](docs/informe-demo.html)** con el botón de descarga de GitHub y abrilo en tu navegador. Funciona sin conexión y sin instalar PowerShell. La captura de arriba es estática.
+**[Abrí el dashboard en tu navegador](https://fabiox176.github.io/windows-print-audit/informe-demo.html)** sin instalar PowerShell ni conectar una impresora. Para usarlo sin conexión, [descargá el HTML](docs/informe-demo.html) con el botón de descarga de GitHub y abrilo en tu equipo.
 
 La [muestra](samples/events.xml) cubre **7 días, 4 colas y 47 eventos ficticios**. Hay 44 trabajos válidos: 39 informan 423 páginas en total y 5 carecen de conteo. Se excluyen un duplicado, un registro inválido y otro evento.
 
