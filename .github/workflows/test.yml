@@ -13,3 +13,21 @@ jobs:
       - name: Test synthetic events and reports
         shell: pwsh
         run: ./tests/Test-PrintAudit.ps1
+      - name: Test Windows ZIP launcher from outside the extracted folder
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'Extracted ZIP/windows-print-audit-main'
+          New-Item -ItemType Directory -Path $folder -Force | Out-Null
+          Copy-Item Demo-Windows.cmd, Invoke-PrintAudit.ps1, src, samples -Destination $folder -Recurse
+          $launcher = Join-Path $folder 'Demo-Windows.cmd'
+          & $launcher --no-open
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher failed' }
+          $html = Join-Path $folder 'output/demo/informe.html'
+          if (!(Test-Path -LiteralPath $html)) { throw 'Missing report in extracted folder' }
+          $stats = Get-Content (Join-Path $folder 'output/demo/resumen.json') -Raw | ConvertFrom-Json
+          if ($stats.Trabajos -ne 44 -or $stats.PaginasInformadas -ne 423) { throw 'Unexpected totals' }
+          Rename-Item -LiteralPath (Join-Path $folder 'samples/events.xml') -NewName 'missing.xml'
+          & $launcher --no-open
+          if ($LASTEXITCODE -ne 1) { throw 'Incomplete copy should fail even with an old report' }
+          exit 0

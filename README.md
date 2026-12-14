@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#probar-la-demo"><strong>Probar la demo</strong></a> ·
+  <a href="docs/windows.md">Ayuda para Windows</a> ·
   <a href="#consultar-windows">Consultar Windows</a> ·
   <a href="docs/diseno.md">Diseño técnico</a> ·
   <a href="https://github.com/Fabiox176/windows-print-audit/actions/workflows/test.yml">Pruebas en GitHub Actions</a>
@@ -28,13 +29,22 @@ La [muestra](samples/events.xml) cubre **7 días, 4 colas y 47 eventos ficticios
 
 Necesitás **PowerShell 7.2 o posterior** en Windows o Linux. La demo usa datos ficticios: no requiere impresoras, módulos adicionales ni permisos de administrador.
 
-1. [Descargá el proyecto](https://github.com/Fabiox176/windows-print-audit/archive/refs/heads/main.zip) y descomprimilo.
-2. Abrí una terminal en la carpeta que contiene `Invoke-PrintAudit.ps1`.
-3. Ejecutá este comando y abrí `output/demo/informe.html` en el navegador.
+**Windows:** [descargá el ZIP](https://github.com/Fabiox176/windows-print-audit/archive/refs/heads/main.zip), elegí **Extraer todo** y abrí la carpeta `windows-print-audit-main`. Hacé doble clic en [Demo-Windows.cmd](Demo-Windows.cmd). El iniciador verifica la versión de PowerShell, ejecuta solo la demo y abre el panel si se genera correctamente. No instala software ni cambia la política de ejecución.
+
+**Desde una terminal (Windows o Linux):** abrila en la carpeta que contiene `Invoke-PrintAudit.ps1` y ejecutá:
 
 ```powershell
 pwsh -NoProfile -File ./Invoke-PrintAudit.ps1 -Demo
 ```
+
+El informe queda en `output/demo/informe.html`. Resultado esperado: **44 trabajos, 423 páginas informadas y 5 trabajos sin conteo**.
+
+| Si aparece este error en Windows… | Qué revisar |
+| --- | --- |
+| `pwsh` no se reconoce | [Instalación y versión de PowerShell 7](docs/windows.md#powershell-7) |
+| No se encuentra `Invoke-PrintAudit.ps1` | [Carpeta extraída del ZIP](docs/windows.md#carpeta-del-proyecto) |
+| El archivo no está firmado digitalmente | [Política de ejecución y verificación del archivo](docs/windows.md#firma-digital) |
+| No se encuentra `informe.html` | [Primer error de la demo](docs/windows.md#informe-ausente) |
 
 | Archivo generado | Para qué sirve |
 | --- | --- |
