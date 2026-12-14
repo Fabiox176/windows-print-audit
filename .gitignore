@@ -1,0 +1,12 @@
+/output/
+*.evtx
+*.log
+*.csv
+*.zip
+.env*
+*.local.*
+*.xml
+!samples/events.xml
+.vscode/
+.DS_Store
+Thumbs.db
