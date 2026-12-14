@@ -1,70 +1,82 @@
-# Windows Print Audit
+<h1 align="center"><img src="docs/assets/cover.svg" alt="Windows Print Audit — Auditoría de impresión con PowerShell 7.2+" width="100%"></h1>
 
-**Auditoría de impresión con PowerShell y eventos de Windows**  
-[Ver el informe de ejemplo en HTML](docs/informe-demo.html) · [Decisiones técnicas y límites](docs/diseno.md) · [Pruebas](tests/Test-PrintAudit.ps1)
+<p align="center">
+  <a href="#probar-la-demo"><strong>Probar la demo</strong></a> ·
+  <a href="#consultar-windows">Consultar Windows</a> ·
+  <a href="docs/diseno.md">Diseño técnico</a> ·
+  <a href="https://github.com/Fabiox176/windows-print-audit/actions/workflows/test.yml">Pruebas en GitHub Actions</a>
+</p>
 
-¿Cuántos trabajos registró Windows y para cuántos conocemos el número de páginas? Una cola puede devolver cero páginas y un registro puede aparecer dos veces al consolidar datos. Este proyecto separa esos casos para no confundir el volumen registrado con el consumo real de papel.
+**¿Cuántos trabajos registró Windows y de cuántos conocemos el número de páginas?** Esta herramienta procesa el evento 307 de Windows PrintService, descarta registros repetidos y separa los trabajos cuyo controlador no informa un conteo válido.
 
-Versión de laboratorio basada en una necesidad de soporte e infraestructura IT. Procesa archivos de muestra o consulta el canal local de impresión en Windows. No requiere una impresora para probar la demo.
+[![Informe de ejemplo: 5 trabajos válidos, 17 páginas informadas y un trabajo sin conteo.](docs/assets/informe-demo.png)](docs/assets/informe-demo.png)
 
-## Ejemplo con datos ficticios
+En la [muestra de ocho eventos](samples/events.xml), solo cuatro de los cinco trabajos válidos informan páginas. El informe suma **17 páginas conocidas** y conserva el quinto trabajo como «Sin dato». No estima las hojas físicas consumidas.
 
-| Cola | Trabajos válidos | Páginas informadas | Trabajos sin conteo |
-| :--- | ---: | ---: | ---: |
-| COLA-01 | 3 | 10 | 0 |
-| COLA-02 | 2 | 7 | 1 |
-| **Total** | **5** | **17** | **1** |
+## Probar la demo
 
-De los 8 registros de entrada, uno está duplicado, uno no tiene cola y otro corresponde a un evento distinto. **17 es la suma de los cuatro conteos conocidos**. El quinto trabajo no permite calcular un total exacto.
+Necesitás **PowerShell 7.2 o posterior** en Windows o Linux. La demo usa datos ficticios: no requiere impresoras, módulos adicionales ni permisos de administrador.
 
-## Probar en un minuto
-
-1. Descargá y descomprimí el repositorio. Abrí una terminal en la carpeta que contiene `Invoke-PrintAudit.ps1`.
-2. Usá PowerShell 7.2 o superior (`pwsh`), sin módulos adicionales. La demo funciona sin permisos de administrador.
-3. Ejecutá:
+1. [Descargá el proyecto](https://github.com/Fabiox176/windows-print-audit/archive/refs/heads/main.zip) y descomprimilo.
+2. Abrí una terminal en la carpeta que contiene `Invoke-PrintAudit.ps1`.
+3. Ejecutá este comando y abrí `output/demo/informe.html` en el navegador.
 
 ```powershell
 pwsh -NoProfile -File ./Invoke-PrintAudit.ps1 -Demo
 ```
 
-Abrí `output/demo/informe.html` en el navegador. En esa misma carpeta vas a encontrar `trabajos.csv` para analizar por día y cola, y `resumen.json` para integraciones. Los archivos se reemplazan al volver a ejecutar el mismo modo. También podés abrir directamente el archivo descargado `docs/informe-demo.html`.
+También podés descargar el [informe HTML de muestra](docs/informe-demo.html) desde GitHub y abrirlo localmente sin ejecutar PowerShell.
 
-## Consultar Windows en modo de lectura
+| Archivo generado | Para qué sirve |
+| --- | --- |
+| `informe.html` | Consultar el resumen visual y comparar las colas. |
+| `trabajos.csv` | Analizar trabajos por día UTC y alias de cola en una planilla. |
+| `resumen.json` | Integrar los totales en otro proceso. |
 
-En una PC de laboratorio o un servidor de impresión autorizado, con acceso de lectura al canal **Microsoft-Windows-PrintService/Operational**, ya habilitado:
+Cada ejecución reemplaza los informes del mismo modo. Para obtener un objeto en PowerShell sin escribir archivos, ejecutá `./Invoke-PrintAudit.ps1 -Demo -PassThru`.
+
+## Consultar Windows
+
+En el equipo que procesa la cola, verificá que el canal `Microsoft-Windows-PrintService/Operational` esté habilitado y que tengas permiso de lectura. Para una impresora USB suele ser la PC conectada; para una cola compartida, el servidor de impresión.
 
 ```powershell
 pwsh -NoProfile -File ./Invoke-PrintAudit.ps1 -Local -Hours 24
 ```
 
-La ventana admite de 1 a 168 horas. Los resultados se guardan en `output/local/`. Si el canal está deshabilitado, el programa informa el problema y se detiene. No modifica servicios, permisos ni tareas programadas.
+El modo local admite entre **1 y 168 horas** y guarda los resultados en `output/local/`. Si el canal está deshabilitado, se detiene sin modificarlo. Sin parámetros se ejecuta la demo.
 
-Sin parámetros se ejecuta la demo. Desde PowerShell 7, usá `./Invoke-PrintAudit.ps1 -Demo -PassThru` para obtener el resultado como objeto sin escribir informes.
+> [!NOTE]
+> El análisis cubre un equipo y un período por ejecución. No instala agentes ni consulta otros equipos. Para retirarlo, eliminá la carpeta del proyecto cuando ya no necesites sus informes.
 
-## Flujo
+## Cómo se procesan los eventos
 
 ```mermaid
-flowchart LR
-    A[XML sintético] --> C[Validar evento 307]
-    B[Registro local] --> C
-    C --> D[Deduplicar]
-    D --> E[Asignar alias y evaluar páginas]
-    E --> F[HTML · CSV · JSON]
+flowchart TD
+    A[XML de muestra] --> C{¿Evento 307 válido?}
+    B[Registro local de Windows] --> C
+    C -->|Sí| D{¿Registro repetido?}
+    C -->|No| E[Inválidos y otros eventos]
+    D -->|Sí| F[Duplicados]
+    D -->|No| G[Trabajos por cola con y sin conteo]
+    E --> H[Informe HTML · CSV · JSON]
+    F --> H
+    G --> H
 ```
 
-## Verificación
+- **Duplicados.** Se compara equipo, ID de registro y hora UTC. El ID del trabajo puede reutilizarse. La deduplicación se limita a la ejecución actual.
+- **Privacidad.** Los informes omiten usuarios, documentos y nombres de equipos e impresoras. Los alias cambian entre ejecuciones. El directorio `output/` está excluido de Git.
+- **Límites.** El evento no identifica de forma concluyente a una persona. Tampoco permite sumar datos de cliente y servidor sin riesgo de duplicar trabajos. [Ver criterios técnicos](docs/diseno.md).
+
+## Pruebas
 
 ```powershell
 pwsh -NoProfile -File ./tests/Test-PrintAudit.ps1
 ```
 
-La suite usa solo la muestra. Incluye registros repetidos, ID de trabajo reutilizado, registros de dos equipos, XML inválido, páginas ausentes, entrada vacía, consistencia de salidas y exclusión de identificadores. El flujo de GitHub Actions está preparado para Windows y Linux. La validación manual de la lectura nativa se describe en [la guía técnica](docs/diseno.md#prueba-manual-en-windows).
+[GitHub Actions](.github/workflows/test.yml) ejecuta [ocho comprobaciones](tests/Test-PrintAudit.ps1) en Windows y Ubuntu con datos sintéticos. Entre ellas: registros duplicados, XML inválido, conteos ausentes, resultados vacíos y consistencia de los tres formatos.
 
-## Alcance y privacidad
+La lectura del registro nativo se comprueba por separado con [una impresión de prueba en Windows](docs/diseno.md#prueba-manual-en-windows).
 
-- El análisis cubre eventos que Windows registró en el equipo consultado. No descubre impresoras ni consulta automáticamente otras máquinas.
-- No atribuye trabajos a personas ni exporta nombres de documentos, usuarios, equipos o impresoras. Los alias se regeneran en cada ejecución.
-- La demo no contiene registros operativos. No publiques registros reales ni salidas locales. El directorio `output/` está excluido de Git.
-- No instala agentes. Para retirarlo, borrá la carpeta del proyecto cuando ya no necesites sus informes.
+---
 
-**Fabio Renee Romero** · [GitHub](https://github.com/Fabiox176) · [LinkedIn](https://www.linkedin.com/in/fabiox176/)
+**Fabio Renee Romero** · Infraestructura IT y automatización · [GitHub](https://github.com/Fabiox176) · [LinkedIn](https://www.linkedin.com/in/fabiox176/)

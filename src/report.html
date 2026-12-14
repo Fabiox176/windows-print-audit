@@ -1,35 +1,106 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows Print Audit · Informe de impresión</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#132e45;font:16px/1.5 system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:5vh 4vw}header{padding:26px 30px 32px;background:#102d46;color:white;border-radius:18px 18px 0 0;border-top:5px solid #17c5ae}
-nav,footer{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font:600 12px/1.6 monospace;letter-spacing:.07em}
-nav span{color:#74e9cf}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:32px 0 0}p{margin:.35em 0}
-header p{color:#c6d7e7}section{background:white;padding:28px;border-bottom:1px solid #d9e1e8}
-.metrics{display:grid;gap:15px;grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:36px;line-height:1.25}
-.metrics div{font-size:14px;color:#405467}strong{color:#086b63}.metrics div:last-child strong{color:#99500a}
-h2{font-size:19px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-th,td{padding:12px 6px;text-align:right;border-bottom:1px solid #e3e9ed}th:first-child{text-align:left}thead{color:#486277;background:#f1f6fa}
-aside{font-size:14px;color:#415668;margin-top:18px;border-left:3px solid #e59436;padding-left:14px}
-footer{color:#486277;padding:18px 0;letter-spacing:0}
-@media(max-width:580px){main{padding:10px}section,header{padding:17px}.metrics{gap:7px}.metrics div,table{font-size:12px}th,td{padding:9px 3px}strong{font-size:28px}}
+  * { box-sizing: border-box }
+  :root { color-scheme: light; --ink: #10283e; --text: #42586e; --line: #dce5ed }
+  body { margin: 0; background: #eef3f8; color: var(--ink); font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums }
+  main { max-width: 1024px; margin: auto; padding: 24px }
+  article { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px #1236520c }
+  header, footer, .split { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+  header { background: linear-gradient(115deg, #0a192e, #0c3146); color: white; padding: 20px 30px }
+  h1, h2, p, dl, dd { margin: 0 }
+  h1 { font-size: 22px; letter-spacing: -.6px }
+  h1 span { color: #66efd1 }
+  h2 { font-size: 18px; letter-spacing: -.35px }
+  .mode { color: #8af5da; font: 600 13px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .06em }
+  section { padding: 22px 30px; border-bottom: 1px solid var(--line) }
+  section:last-child { border: none }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+  dl div { border-left: 4px solid #197cbd; padding-left: 16px }
+  dl div:nth-child(2) { border-color: #099780 }
+  dl div:last-child { border-color: #df9023 }
+  dt, .split span, footer { color: var(--text); font-size: 14px }
+  dd { font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -1px; overflow-wrap: anywhere }
+  .bar { margin: 16px 0 12px; display: flex; height: 12px; border-radius: 5px; overflow: hidden; background: #edf2f6 }
+  .bar i { background: var(--tone); flex: var(--count) 0 0 }
+  .good { --tone: #088975 }
+  .repeat { --tone: #357ec0 }
+  .invalid { --tone: #e29228 }
+  .other { --tone: #8998ac }
+  .legend { display: flex; gap: 8px 26px; flex-wrap: wrap; font-size: 14px; color: var(--text) }
+  .legend span::before { content: ""; background: var(--tone); display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px }
+  .legend b { color: var(--ink); margin-left: 3px }
+  table { border-collapse: collapse; width: 100%; margin-top: 14px; font-size: 15px }
+  th, td { padding: 9px 14px; text-align: right; border-bottom: 1px solid var(--line) }
+  th:first-child { text-align: left }
+  thead { color: var(--text); background: #f0f5f9; font-size: 14px }
+  tbody th { font-family: ui-monospace, Consolas, monospace; color: #0f557a }
+  aside { color: var(--text); font-size: 14px; margin-top: 16px }
+  footer { padding: 12px 4px 0; font-size: 13px }
+  @media (max-width: 660px) {
+    main { padding: 10px }
+    header, section { padding: 16px }
+    header { gap: 3px }
+    h1 { font-size: 20px }
+    dl { gap: 10px; grid-template-columns: 1fr }
+    dl div { display: flex; justify-content: space-between; align-items: center; padding-left: 10px }
+    dd { font-size: 24px }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px }
+    th, td { padding: 9px 3px; overflow-wrap: anywhere }
+    table, thead { font-size: 12px }
+    table { table-layout: fixed }
+    footer { gap: 4px }
+  }
+  @media print {
+    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+    main { padding: 0 }
+    tr, .legend, dl { break-inside: avoid }
+  }
 </style>
+</head>
+<body>
 <main>
-<header><nav>WINDOWS PRINT AUDIT <span>{{Mode}}</span></nav>
-<h1>Auditoría de impresión</h1><p>Windows PrintService · Evento 307</p></header>
-<section class="metrics">
-<div><strong>{{Trabajos}}</strong>Trabajos válidos</div>
-<div><strong>{{PaginasInformadas}}</strong>Páginas informadas</div>
-<div><strong>{{SinConteo}}</strong>Trabajos sin conteo</div>
-</section>
-<section><h2>Distribución por cola</h2>
-<table><thead><tr><th>Cola</th><th>Trabajos</th><th>Páginas</th><th>Sin conteo</th></tr></thead>
-<tbody>{{Rows}}</tbody></table>
-<aside>Solo se suman valores positivos. Un trabajo sin conteo sigue siendo un trabajo válido. Las páginas informadas por Windows no equivalen necesariamente a hojas físicas.</aside></section>
-<section style="border-radius:0 0 18px 18px"><h2>Calidad de los datos</h2>
-<p>Registros leídos: <b>{{Leidos}}</b> · Duplicados: <b>{{Duplicados}}</b> · Inválidos: <b>{{Invalidos}}</b> · Otros eventos: <b>{{Otros}}</b></p></section>
-<footer>Fabio Renee Romero <span>PowerShell / Alias por ejecución</span></footer>
-</main></html>
+  <article>
+    <header>
+      <h1>Windows Print <span>Audit</span></h1>
+      <p class="mode">{{Mode}}</p>
+    </header>
+    <section aria-label="Resumen de impresión">
+      <dl>
+        <div><dt>Trabajos válidos</dt><dd>{{Trabajos}}</dd></div>
+        <div><dt>Páginas informadas</dt><dd>{{PaginasInformadas}}</dd></div>
+        <div><dt>Trabajos sin conteo</dt><dd>{{SinConteo}}</dd></div>
+      </dl>
+    </section>
+    <section>
+      <div class="split"><h2>Clasificación de eventos</h2><span>{{Leidos}} registros leídos</span></div>
+      <div class="bar" aria-hidden="true">
+        <i class="good" style="--count:{{Trabajos}}"></i>
+        <i class="repeat" style="--count:{{Duplicados}}"></i>
+        <i class="invalid" style="--count:{{Invalidos}}"></i>
+        <i class="other" style="--count:{{Otros}}"></i>
+      </div>
+      <div class="legend">
+        <span class="good">Válidos <b>{{Trabajos}}</b></span>
+        <span class="repeat">Duplicados <b>{{Duplicados}}</b></span>
+        <span class="invalid">Inválidos <b>{{Invalidos}}</b></span>
+        <span class="other">Otros <b>{{Otros}}</b></span>
+      </div>
+    </section>
+    <section>
+      <div class="split"><h2>Distribución por cola</h2><span>Alias por ejecución</span></div>
+      <table aria-label="Trabajos y páginas por cola">
+        <thead><tr><th>Cola</th><th>Trabajos</th><th>Páginas</th><th>Sin conteo</th></tr></thead>
+        <tbody>{{Rows}}</tbody>
+      </table>
+      <aside>Se suman solo las páginas informadas. Un trabajo sin conteo sigue siendo válido. Las páginas que informa Windows no equivalen necesariamente a hojas físicas.</aside>
+    </section>
+  </article>
+  <footer>Fabio Renee Romero <span>Windows PrintService · Evento 307</span></footer>
+</main>
+</body>
+</html>
