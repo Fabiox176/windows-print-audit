@@ -99,4 +99,6 @@ pwsh -NoProfile -File ./tests/Test-PrintAudit.ps1
 
 ---
 
+[Historial de cambios](CHANGELOG.md) · [Licencia MIT](LICENSE)
+
 **Fabio Renee Romero** · Infraestructura IT y automatización · [GitHub](https://github.com/Fabiox176) · [LinkedIn](https://www.linkedin.com/in/fabiox176/)
